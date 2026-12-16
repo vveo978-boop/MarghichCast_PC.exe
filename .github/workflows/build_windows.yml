@@ -1,0 +1,28 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install av pygame pyaudio pyinstaller
+      - name: Build EXE
+        run: |
+          pyinstaller --onefile --windowed --name "MarghichCast_PC" MarghichCast_PC.py
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: MarghichCast_PC-Windows11
+          path: dist/MarghichCast_PC.exe
